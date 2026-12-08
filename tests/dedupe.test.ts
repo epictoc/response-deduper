@@ -34,3 +34,7 @@ test('clusters near duplicate responses', () => {
   assert.equal(clusters[0].members.length, 2);
   assert.equal(clusters[0].representative.index, 0);
 });
+
+test('returns no buckets for empty input', () => {
+  assert.deepEqual(clusterResponses([], { bucketSize: 3, threshold: 0.8, keep: 'first' }), []);
+});
